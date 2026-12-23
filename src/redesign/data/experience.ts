@@ -1,7 +1,7 @@
 import type { Role } from '../types/portfolio';
 
 export const experience: Role[] = [
-{ slug: 'stryde', organization: 'Stryde Health', role: 'software engineer intern, clinical platforms', dates: 'Winter 2027', year: '2027' },
+{ slug: 'stryde', organization: 'Stryde Health', role: 'software engineer intern, clinical platforms', dates: 'Jan 2027 – now', year: 'now' },
 { slug: 'intact', organization: 'Intact Financial', role: 'it technical advisor intern, software engineering & architecture', dates: 'Sep – Dec 2026', year: '2026' },
 { slug: 'laurier-research', organization: 'Wilfrid Laurier', role: 'research engineer, agentic AI', dates: 'Sep – Dec 2026', year: '2026' },
 { slug: 'doubl', organization: 'DOUBL', role: 'software engineer intern, full-stack', dates: 'Jan – Aug 2026', year: '2026' },
