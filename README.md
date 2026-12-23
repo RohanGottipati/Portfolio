@@ -1,6 +1,6 @@
 # Rohan Gottipati — Portfolio
 
-A minimal, responsive portfolio for Rohan Gottipati, a Toronto-based software engineer and Software Architect Intern at Intact.
+A minimal, responsive portfolio for Rohan Gottipati, a Toronto-based software engineer and Software Engineer Intern at Stryde Health.
 
 Live site: [rohangottipati.com](https://rohangottipati.com)
 

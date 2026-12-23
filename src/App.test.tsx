@@ -44,7 +44,8 @@ describe('portfolio redesign', () => {
     expect(screen.queryByText('1st overall, Sun Life Hackathon')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Molecule' })).toHaveAttribute('href', 'https://github.com/RohanGottipati/Molecule');
     expect(screen.getByRole('link', { name: 'TechTO' })).toHaveAttribute('href', 'https://github.com/RohanGottipati/TechTO');
-    expect(screen.getByRole('link', { name: 'A.U.R.A.' })).toHaveAttribute('href', 'https://github.com/RohanGottipati/A.U.R.A');
+    expect(screen.getByText('Rivet')).toBeInTheDocument();
+    expect(screen.getByText('Stryde Health')).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'experience' }));
     expect(screen.getByRole('img', { name: /Toronto skyline/ })).toBeInTheDocument();
@@ -59,7 +60,8 @@ describe('portfolio redesign', () => {
     expect(screen.getByText('vice president of technology')).toBeInTheDocument();
     expect(screen.getByText('Laurier Computing Society')).toBeInTheDocument();
     expect(screen.getByText('vice president of finance')).toBeInTheDocument();
-    expect(screen.getByText('software architecture intern, software engineering & integrations')).toBeInTheDocument();
+    expect(screen.getByText('it technical advisor intern, software engineering & architecture')).toBeInTheDocument();
+    expect(screen.getByText('software engineer intern, clinical platforms')).toBeInTheDocument();
     expect(document.title).toBe('Work | Rohan Gottipati');
 
     await user.click(screen.getByRole('link', { name: 'back' }));
@@ -82,6 +84,15 @@ describe('portfolio redesign', () => {
     work.unmount();
 
     open('/projects');
+    expect(screen.getByText('1st place overall, SOON Hackathon')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Rivet on Devpost' })).toHaveAttribute(
+      'href', 'https://devpost.com/software/rivet-lze4d5',
+    );
+    expect(screen.getByRole('link', { name: 'Visit Rivet live site' })).toHaveAttribute(
+      'href', 'https://www.userivet.site',
+    );
+    expect(screen.getByText('Steady')).toBeInTheDocument();
+    expect(screen.getByText('Moot')).toBeInTheDocument();
     expect(screen.getByText('Molecule')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Molecule on GitHub' })).toHaveAttribute(
       'href', 'https://github.com/RohanGottipati/Molecule',

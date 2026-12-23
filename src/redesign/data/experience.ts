@@ -1,9 +1,10 @@
 import type { Role } from '../types/portfolio';
 
 export const experience: Role[] = [
-{ slug: 'intact', organization: 'Intact Financial', role: 'software architecture intern, software engineering & integrations', dates: 'Sep 2026 – now', year: 'now' },
-{ slug: 'laurier-research', organization: 'Wilfrid Laurier', role: 'research engineer, agentic AI', dates: 'Sep 2026 – now', year: 'now' },
-{ slug: 'doubl', organization: 'DOUBL', role: 'junior software engineer intern, full-stack', dates: 'Jan – Aug 2026', year: '2026' },
+{ slug: 'stryde', organization: 'Stryde Health', role: 'software engineer intern, clinical platforms', dates: 'Winter 2027', year: '2027' },
+{ slug: 'intact', organization: 'Intact Financial', role: 'it technical advisor intern, software engineering & architecture', dates: 'Sep – Dec 2026', year: '2026' },
+{ slug: 'laurier-research', organization: 'Wilfrid Laurier', role: 'research engineer, agentic AI', dates: 'Sep – Dec 2026', year: '2026' },
+{ slug: 'doubl', organization: 'DOUBL', role: 'software engineer intern, full-stack', dates: 'Jan – Aug 2026', year: '2026' },
 { slug: 'onechart', organization: 'OneChart', role: 'software engineer intern, AI integrations & backend', dates: 'Jan – Apr 2026', year: '2026' },
 { slug: 'avertoai', organization: 'AvertoAI', role: 'forward deployed engineer intern', dates: 'May – Dec 2025', year: '2025' },
 { slug: 'stealth', organization: 'Stealth Startup', role: 'co-founder, software engineer', dates: 'Apr – Dec 2025', year: '2025' },
@@ -12,7 +13,7 @@ export const experience: Role[] = [
 
 
 export const previously = experience.filter((role) =>
-['doubl', 'onechart', 'avertoai'].includes(role.slug)
+['stryde', 'intact', 'doubl', 'onechart', 'avertoai'].includes(role.slug)
 );
 
 export const leadership: Role[] = [

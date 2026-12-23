@@ -13,6 +13,7 @@ export type Project = {
   note: string;
   href?: string;
   githubUrl?: string;
+  devpostUrl?: string;
   liveUrl?: string;
 };
 

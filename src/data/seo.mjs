@@ -6,7 +6,7 @@ export const PAGE_SEO = {
   home: {
     title: "Rohan Gottipati | Software Engineer",
     description:
-      "Rohan Gottipati is a Toronto-based software engineer and Software Architect Intern at Intact. Explore his work, projects, and nine hackathon wins.",
+      "Rohan Gottipati is a Toronto-based software engineer and Software Engineer Intern at Stryde Health. Explore his work, projects, and eleven hackathon wins.",
     path: "/",
     image: "/b8e2024f-be86-4bcd-95d3-e3775abd17d4.jpg",
     imageAlt: "The Toronto skyline and CN Tower seen across the water from Toronto Island",

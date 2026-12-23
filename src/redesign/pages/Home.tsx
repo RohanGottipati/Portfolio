@@ -26,17 +26,17 @@ export function Home() {
           <ProfileHeader />
 
           <Reveal delay={0.1} className="md:pt-0.5">
-            <p className="text-ink">
+            <p className="text-center text-ink md:text-left">
               I'm a Toronto-based software engineer building full-stack products, AI systems, and data-heavy
               tools. I love <span data-anchor="hackathons">hackathons</span>, and projects I've built have earned
-              nine wins so far. <span data-anchor="currently" className="hidden md:inline">Currently</span>
+              eleven wins so far. <span data-anchor="currently" className="hidden md:inline">Currently</span>
               <span className="md:hidden">Currently at Wilfrid Laurier University.</span>
             </p>
           </Reveal>
         </div>
 
         <div className="mx-auto mt-10 grid w-full gap-x-6 gap-y-10 sm:grid-cols-2 md:mt-[140px] md:max-w-[720px] md:grid-cols-[190px_210px_240px] md:justify-between">
-          <Reveal delay={0.16}>
+          <Reveal delay={0.16} className="text-center md:text-left">
             <section aria-labelledby="experience-heading">
               <h2 id="experience-heading" className="mb-1.5 text-[15.5px] font-normal text-ink">
                 <TextLink href="/work" plain className="inline-flex items-baseline gap-1">
@@ -46,7 +46,7 @@ export function Home() {
               </h2>
               <ul>
                 {previously.map((role) =>
-                <li key={role.slug} className="flex justify-between gap-4">
+                <li key={role.slug} className="flex justify-center gap-4 md:justify-between">
                     <span className="text-ink">{role.organization}</span>
                     <span className="tabular-nums text-faint">{role.year}</span>
                   </li>
@@ -55,7 +55,7 @@ export function Home() {
             </section>
           </Reveal>
 
-          <Reveal delay={0.2}>
+          <Reveal delay={0.2} className="text-center md:text-left">
             <section aria-labelledby="projects-heading" className="md:relative md:left-6">
               <h2 id="projects-heading" className="mb-1.5 text-[15.5px] font-normal text-ink">
                 <TextLink href="/projects" plain className="inline-flex items-baseline gap-1">
@@ -79,14 +79,14 @@ export function Home() {
             </section>
           </Reveal>
 
-          <Reveal delay={0.24}>
+          <Reveal delay={0.24} className="text-center md:text-left">
             <section aria-labelledby="education-heading">
               <h2 id="education-heading" className="mb-1.5 text-[15.5px] font-normal text-ink">
                 <span data-anchor="education" className="border-b border-dotted border-faint/70 pb-px">education</span>
               </h2>
               {education.map((school) =>
               <div key={school.slug}>
-                  <div className="flex justify-between gap-4">
+                  <div className="flex justify-center gap-4 md:justify-between">
                     <span className="text-ink">{school.organization}</span>
                     <span className="tabular-nums text-faint">{school.year}</span>
                   </div>

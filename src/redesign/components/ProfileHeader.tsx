@@ -8,7 +8,7 @@ type ProfileHeaderProps = {
 
 export function ProfileHeader({ showBack = false }: ProfileHeaderProps) {
   return (
-    <header>
+    <header className="text-center md:text-left">
       <Reveal persistent delay={0.05}>
         <h1 className="text-[28px] font-medium leading-tight tracking-[-0.01em] text-ink">
           <TextLink href="/" plain>
@@ -22,7 +22,7 @@ export function ProfileHeader({ showBack = false }: ProfileHeaderProps) {
         </p>
       </Reveal>
       <Reveal persistent delay={0.12}>
-        <nav aria-label="Social links" className="mt-4 flex flex-nowrap gap-x-3 whitespace-nowrap">
+        <nav aria-label="Social links" className="mt-4 flex flex-nowrap justify-center gap-x-3 whitespace-nowrap md:justify-start">
           {socialLinks.map((link) =>
           <TextLink key={link.label} href={link.href} className="social-link">
               {link.label}

@@ -2,7 +2,7 @@ import type { SocialLink } from '../types/portfolio';
 
 export const profile = {
   name: 'Rohan Gottipati',
-  tagline: 'Software Architect Intern @ Intact',
+  tagline: 'SWE Intern @ Stryde Health',
   bannerUrl: "/b8e2024f-be86-4bcd-95d3-e3775abd17d4.jpg",
 
   bannerAlt: 'The Toronto skyline and CN Tower seen across the water from Toronto Island',
