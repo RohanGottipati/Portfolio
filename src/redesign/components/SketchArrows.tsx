@@ -3,6 +3,26 @@ import { motion } from 'framer-motion';
 
 type Side = 'left' | 'right' | 'top' | 'bottom';
 
+export type Point = {x: number;y: number;};
+
+export type Box = {left: number;top: number;right: number;bottom: number;width: number;height: number;};
+
+export type RouteContext = {
+  /** Bounding box of an anchor, relative to the arrow container. */
+  box: (anchor: string) => Box | null;
+  /** Box of the last rendered line of an (inline, possibly wrapped) anchor. */
+  lastLine: (anchor: string) => Box | null;
+};
+
+export type RouteResult = {
+  /** SVG path data for the arrow body. */
+  line: string;
+  /** Arrow tip. */
+  end: Point;
+  /** Unit vector pointing from the tip back along the line (used for the arrowhead). */
+  back: Point;
+};
+
 export type ArrowSpec = {
   id: string;
   from: string;
@@ -12,8 +32,10 @@ export type ArrowSpec = {
   /** Where along a top/bottom edge the arrow lands: centered or near the end of the text. */
   toAlign?: 'center' | 'end';
   /** Override the direction the line comes in from (pointing away from the target). */
-  approach?: {x: number;y: number;};
+  approach?: Point;
   targetOffset?: {x?: number;y?: number;};
+  /** Custom routing for arrows that must steer around other content. */
+  route?: (ctx: RouteContext) => RouteResult | null;
   delay?: number;
 };
 
@@ -28,8 +50,6 @@ type DrawnArrow = {
   head: string;
   delay: number;
 };
-
-type Point = {x: number;y: number;};
 
 const START_DELAY_MS = 650;
 const GAP = 8;
@@ -53,11 +73,32 @@ export function SketchArrows({ containerRef, arrows }: SketchArrowsProps) {
       return;
     }
     const origin = container.getBoundingClientRect();
+    const find = (anchor: string) => container.querySelector(`[data-anchor="${anchor}"]`);
+    const ctx: RouteContext = {
+      box: (anchor) => {
+        const el = find(anchor);
+        return el ? toBox(el.getBoundingClientRect(), origin) : null;
+      },
+      lastLine: (anchor) => {
+        const el = find(anchor);
+        if (!el) return null;
+        const lines = el.getClientRects();
+        return toBox(lines.length ? lines[lines.length - 1] : el.getBoundingClientRect(), origin);
+      }
+    };
     const next: DrawnArrow[] = [];
 
     arrows.forEach((arrow) => {
-      const fromEl = container.querySelector(`[data-anchor="${arrow.from}"]`);
-      const toEl = container.querySelector(`[data-anchor="${arrow.to}"]`);
+      if (arrow.route) {
+        const routed = arrow.route(ctx);
+        if (routed) {
+          next.push({ id: arrow.id, line: routed.line, head: arrowHead(routed.end, routed.back), delay: arrow.delay ?? 0 });
+        }
+        return;
+      }
+
+      const fromEl = find(arrow.from);
+      const toEl = find(arrow.to);
       if (!fromEl || !toEl) return;
 
       const start = anchorPoint(fromEl, arrow.fromSide, origin, 'center');
@@ -129,6 +170,12 @@ export function SketchArrows({ containerRef, arrows }: SketchArrowsProps) {
       )}
     </svg>);
 
+}
+
+function toBox(rect: DOMRect, origin: DOMRect): Box {
+  const left = rect.left - origin.left;
+  const top = rect.top - origin.top;
+  return { left, top, right: left + rect.width, bottom: top + rect.height, width: rect.width, height: rect.height };
 }
 
 function normalize(p: Point): Point {

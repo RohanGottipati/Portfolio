@@ -22,7 +22,10 @@ export function ProfileHeader({ showBack = false }: ProfileHeaderProps) {
         </p>
       </Reveal>
       <Reveal persistent delay={0.12}>
-        <nav aria-label="Social links" className="mt-4 flex flex-nowrap justify-center gap-x-3 whitespace-nowrap md:justify-start">
+        <nav
+          aria-label="Social links"
+          data-anchor="social"
+          className="mx-auto mt-4 flex w-fit flex-nowrap gap-x-3 whitespace-nowrap md:mx-0">
           {socialLinks.map((link) =>
           <TextLink key={link.label} href={link.href} className="social-link">
               {link.label}

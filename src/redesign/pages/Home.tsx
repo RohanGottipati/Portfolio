@@ -5,12 +5,13 @@ import { ProfileHeader } from '../components/ProfileHeader';
 import { TextLink } from '../components/TextLink';
 import { Reveal } from '../components/Reveal';
 import { SketchArrows, type ArrowSpec } from '../components/SketchArrows';
+import { currentlyToTagline } from '../utils/arrowRoutes';
 import { education, previously } from '../data/experience';
 import { featuredProjects } from '../data/projects';
 
 const arrows: ArrowSpec[] = [
-{ id: 'currently-role', from: 'currently', fromSide: 'bottom', to: 'tagline', toSide: 'right', approach: { x: 0.45, y: 1 }, targetOffset: { x: -4, y: 7 } },
-{ id: 'currently-education', from: 'currently', fromSide: 'right', to: 'education', toSide: 'left', delay: 0.25 },
+{ id: 'currently-role', from: 'currently', fromSide: 'bottom', to: 'tagline', toSide: 'right', route: currentlyToTagline },
+{ id: 'currently-education', from: 'currently', fromSide: 'bottom', to: 'education', toSide: 'left', delay: 0.25 },
 { id: 'hackathons-projects', from: 'hackathons', fromSide: 'bottom', to: 'projects', toSide: 'top', delay: 0.5 }];
 
 
@@ -26,7 +27,7 @@ export function Home() {
           <ProfileHeader />
 
           <Reveal delay={0.1} className="md:pt-0.5">
-            <p className="text-center text-ink md:text-left">
+            <p data-anchor="bio" className="text-center text-ink md:text-left">
               I'm a Toronto-based software engineer building full-stack products, AI systems, and data-heavy
               tools. I love <span data-anchor="hackathons">hackathons</span>, and projects I've built have earned
               eleven wins so far. <span data-anchor="currently" className="hidden md:inline">Currently</span>
